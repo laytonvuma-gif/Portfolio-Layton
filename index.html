@@ -56,6 +56,7 @@
     <main>
 
         <section id="inicio" class="hero">
+            <div class="hero-fx" aria-hidden="true"><canvas></canvas></div>
             <span class="hero-ghost" aria-hidden="true">Tecnologia</span>
 
             <div class="hero-text">
@@ -1051,6 +1052,140 @@
             });
         });
     }
+})();
+/* ==========================================================
+   HERO — rede tecnológica animada (canvas)
+   ========================================================== */
+(function () {
+    var hero = document.querySelector(".hero");
+    var cv = hero && hero.querySelector(".hero-fx canvas");
+    if (!cv) return;
+
+    var ctx = cv.getContext("2d");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---- configuração ---- */
+    var C1 = [45, 212, 191];   // cor à esquerda (verde-água)
+    var C2 = [79, 70, 229];    // cor à direita (azul-índigo)
+    // Para a cor da tua marca, experimenta: C1 = [214,106,115]; C2 = [143,16,27];
+    var LINK = 150;            // distância máxima das ligações (px)
+    var SPEED = 0.22;          // velocidade dos pontos
+    var MOUSE_R = 170;         // raio de interacção do rato
+
+    var W = 0, H = 0, dpr = 1, pts = [], raf = 0, visible = true;
+    var mouse = { x: -9999, y: -9999 };
+
+    function mix(t) {
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        return [C1[0] + (C2[0] - C1[0]) * t, C1[1] + (C2[1] - C1[1]) * t, C1[2] + (C2[2] - C1[2]) * t];
+    }
+    function rgba(c, a) { return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a + ")"; }
+
+    function populate() {
+        var n = Math.min(W < 760 ? 55 : 150, Math.round(W * H / 9500));
+        pts = [];
+        for (var i = 0; i < n; i++) {
+            pts.push({
+                x: Math.random() * W, y: Math.random() * H,
+                vx: (Math.random() - .5) * SPEED * 2, vy: (Math.random() - .5) * SPEED * 2,
+                r: 1.2 + Math.random() * 1.8,
+                hot: Math.random() < .12,
+                ph: Math.random() * 6.283
+            });
+        }
+    }
+
+    function size() {
+        var r = hero.getBoundingClientRect();
+        var newW = r.width;
+        H = r.height;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = newW * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!pts.length || Math.abs(newW - W) > 1) { W = newW; populate(); } else { W = newW; }
+        if (reduce || !raf) frame(performance.now());
+    }
+
+    function frame(t) {
+        var i, j, p, q, dx, dy, d2, d, c, a;
+        ctx.clearRect(0, 0, W, H);
+
+        if (!reduce) {
+            for (i = 0; i < pts.length; i++) {
+                p = pts[i];
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
+                if (p.y < -20) p.y = H + 20; else if (p.y > H + 20) p.y = -20;
+            }
+        }
+
+        // ligações entre pontos
+        ctx.lineWidth = .8;
+        for (i = 0; i < pts.length; i++) {
+            p = pts[i];
+            for (j = i + 1; j < pts.length; j++) {
+                q = pts[j];
+                dx = p.x - q.x; dy = p.y - q.y; d2 = dx * dx + dy * dy;
+                if (d2 < LINK * LINK) {
+                    d = Math.sqrt(d2);
+                    a = (1 - d / LINK) * .38;
+                    ctx.strokeStyle = rgba(mix((p.x + q.x) / 2 / W), a);
+                    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+                }
+            }
+            // ligações ao rato
+            dx = p.x - mouse.x; dy = p.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
+            if (d < MOUSE_R) {
+                ctx.strokeStyle = "rgba(255,255,255," + ((1 - d / MOUSE_R) * .55) + ")";
+                ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+            }
+        }
+
+        // pontos
+        for (i = 0; i < pts.length; i++) {
+            p = pts[i];
+            c = mix(p.x / W);
+            var pulse = .5 + .5 * Math.sin(t / 900 + p.ph);
+            if (p.hot) {
+                ctx.shadowColor = "rgba(255,255,255,.9)"; ctx.shadowBlur = 12;
+                ctx.fillStyle = "rgba(255,255,255," + (.7 + .3 * pulse) + ")";
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 1 + pulse * .8, 0, 6.283); ctx.fill();
+                ctx.shadowBlur = 0;
+            } else {
+                ctx.fillStyle = rgba(c, .5 + .35 * pulse);
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+            }
+        }
+
+        if (!reduce && visible) raf = requestAnimationFrame(frame); else raf = 0;
+    }
+
+    function start() { if (!raf && !reduce) raf = requestAnimationFrame(frame); }
+
+    size();
+
+    if ("ResizeObserver" in window) new ResizeObserver(size).observe(hero);
+    else window.addEventListener("resize", size);
+
+    hero.addEventListener("pointermove", function (e) {
+        var r = hero.getBoundingClientRect();
+        mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    hero.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
+
+    // só anima quando o hero está visível e o separador activo
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) {
+            visible = en[0].isIntersecting;
+            if (visible) start();
+        }).observe(hero);
+    }
+    document.addEventListener("visibilitychange", function () {
+        visible = !document.hidden;
+        if (visible) start();
+    });
+
+    start();
 })();
 </script>
 
