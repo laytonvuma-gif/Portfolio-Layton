@@ -17,7 +17,7 @@
             <div class="logo">
     <a href="index.php" aria-label="Layton Vuma — Página inicial">
         <img
-            src="images/LV-logo.png"
+            src="images/Layvuma-logo.PNG"
             alt="Logótipo de Layton Vuma"
             width="58"
             height="58"
@@ -186,7 +186,6 @@
 
         <div class="sv-layout paused-view">
 
-            <!-- Lista de serviços (selector) -->
             <div class="sv-tabs" role="tablist" aria-orientation="vertical" aria-label="Serviços">
 
                 <button type="button" class="sv-tab is-active" role="tab" id="sv-t1" aria-controls="sv-p1" aria-selected="true">
@@ -230,10 +229,8 @@
                 </button>
             </div>
 
-            <!-- Palco: figura técnica + detalhes -->
             <div class="sv-stage">
 
-                <!-- 01 · Desenvolvimento Web -->
                 <div class="sv-panel is-active" id="sv-p1" role="tabpanel" aria-labelledby="sv-t1">
                     <div class="sv-fig fig-web" aria-hidden="true">
                         <span class="sv-figlabel">FIG. 01</span>
@@ -272,7 +269,6 @@
                     </div>
                 </div>
 
-                <!-- 02 · Sistemas e Soluções Digitais -->
                 <div class="sv-panel" id="sv-p2" role="tabpanel" aria-labelledby="sv-t2">
                     <div class="sv-fig fig-sys" aria-hidden="true">
                         <span class="sv-figlabel">FIG. 02</span>
@@ -333,7 +329,6 @@
                     </div>
                 </div>
 
-                <!-- 03 · Design Digital e Comunicação Visual -->
                 <div class="sv-panel" id="sv-p3" role="tabpanel" aria-labelledby="sv-t3">
                     <div class="sv-fig fig-design" aria-hidden="true">
                         <span class="sv-figlabel">FIG. 03</span>
@@ -368,7 +363,6 @@
                     </div>
                 </div>
 
-                <!-- 04 · Consultoria e Apoio Tecnológico -->
                 <div class="sv-panel" id="sv-p4" role="tabpanel" aria-labelledby="sv-t4">
                     <div class="sv-fig fig-consult" aria-hidden="true">
                         <span class="sv-figlabel">FIG. 04</span>
@@ -441,7 +435,6 @@
             </p>
         </div>
 
-        <!-- ============ PROJECTO 01 · FUNDEC ============ -->
         <article class="p-case" style="--c1:#0b1f3a; --c2:#c4001a;">
 
             <div class="p-visual">
@@ -514,7 +507,6 @@
             </div>
         </article>
 
-        <!-- ============ PROJECTO 02 · FUNDVISH ============ -->
         <article class="p-case" style="--c1:#082d57; --c2:#7bd62c;">
 
             <div class="p-visual">
@@ -579,7 +571,7 @@
                 </dl>
 
                 <!--
-                <a class="p-link" href="https://O-SITE-DA-FUNDVISH" target="_blank" rel="noopener noreferrer">
+                <a class="p-link" href="https://FUNDVISH" target="_blank" rel="noopener noreferrer">
                     <span data-i18n="pj_visit">Ver website</span> <span aria-hidden="true">↗</span>
                 </a>
                 -->
@@ -816,7 +808,6 @@
     var nodes = document.querySelectorAll("[data-i18n]");
     var alts = document.querySelectorAll("[data-i18n-alt]");
 
-    // guarda o texto original em português
     nodes.forEach(function (n) { T.pt[n.dataset.i18n] = n.textContent.trim().replace(/\s+/g, " "); });
     alts.forEach(function (n) { T.pt[n.dataset.i18nAlt] = n.getAttribute("alt"); });
 
@@ -837,7 +828,6 @@
     try { saved = localStorage.getItem("lang") || "pt"; } catch (e) {}
     if (saved === "en") setLang("en");
 
-    // seletor de idioma
     var lang = document.querySelector(".lang");
     var langBtn = lang.querySelector(".lang-btn");
 
@@ -856,7 +846,6 @@
     });
     document.addEventListener("click", closeLang);
 
-    // menu móvel
     var header = document.querySelector(".site-header");
     var toggle = document.querySelector(".menu-toggle");
 
@@ -874,7 +863,6 @@
         if (e.key === "Escape") { closeLang(); closeMenu(); }
     });
 
-    // cabeçalho ao fazer scroll
     function onScroll() { header.classList.toggle("scrolled", window.scrollY > 30); }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -960,13 +948,11 @@
             panels[k].classList.toggle("is-active", on);
         });
 
-        // reinicia a barra de progresso do separador activo
         var p = tabs[i].querySelector(".sv-progress");
         p.style.animation = "none"; void p.offsetWidth; p.style.animation = "";
 
         if (focus) tabs[i].focus({ preventScroll: true });
 
-        // em telemóvel a lista é horizontal: centra o separador activo
         if (strip.scrollWidth > strip.clientWidth) {
             var r = tabs[i].getBoundingClientRect(), s = strip.getBoundingClientRect();
             strip.scrollBy({ left: r.left - s.left - 16, behavior: reduce ? "auto" : "smooth" });
@@ -975,13 +961,12 @@
 
     tabs.forEach(function (t, i) {
         t.addEventListener("click", function () { select(i); });
-        // quando a barra enche, avança para o serviço seguinte
+        
         t.querySelector(".sv-progress").addEventListener("animationend", function () {
             if (!reduce && cur === i) select((i + 1) % tabs.length);
         });
     });
 
-    // teclado (padrão ARIA de separadores)
     strip.addEventListener("keydown", function (e) {
         var k = e.key, n = tabs.length;
         if (k === "ArrowDown" || k === "ArrowRight") { e.preventDefault(); select((cur + 1) % n, true); }
@@ -990,7 +975,6 @@
         else if (k === "End") { e.preventDefault(); select(n - 1, true); }
     });
 
-    // pausa ao interagir e quando a secção não está visível
     root.addEventListener("mouseenter", function () { root.classList.add("paused-hover"); });
     root.addEventListener("mouseleave", function () { root.classList.remove("paused-hover"); });
     root.addEventListener("focusin", function () { root.classList.add("paused-hover"); });
@@ -1007,10 +991,6 @@
     select(0);
 })();
 
-
-/* ==========================================================
-   04. PROJECTOS — revelação ao scroll + inclinação 3D
-   ========================================================== */
 (function () {
     var sec = document.getElementById("projectos");
     if (!sec) return;
@@ -1018,7 +998,6 @@
     var cases = [].slice.call(sec.querySelectorAll(".p-case"));
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // revelação ao fazer scroll + pré-visualização automática do site a "rolar"
     if (!reduce && "IntersectionObserver" in window) {
         sec.classList.add("pj-js");
         var io = new IntersectionObserver(function (entries) {
@@ -1034,7 +1013,6 @@
         cases.forEach(function (c) { io.observe(c); });
     }
 
-    // inclinação 3D do ecrã com o rato (só em dispositivos com rato)
     if (!reduce && window.matchMedia("(hover: hover)").matches) {
         cases.forEach(function (c) {
             var v = c.querySelector(".p-visual"), d = c.querySelector(".p-device");
@@ -1053,9 +1031,7 @@
         });
     }
 })();
-/* ==========================================================
-   HERO — rede tecnológica animada (canvas)
-   ========================================================== */
+
 (function () {
     var hero = document.querySelector(".hero");
     var cv = hero && hero.querySelector(".hero-fx canvas");
@@ -1064,13 +1040,13 @@
     var ctx = cv.getContext("2d");
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    /* ---- configuração ---- */
-    var C1 = [45, 212, 191];   // cor à esquerda (verde-água)
-    var C2 = [79, 70, 229];    // cor à direita (azul-índigo)
-    // Para a cor da tua marca, experimenta: C1 = [214,106,115]; C2 = [143,16,27];
-    var LINK = 150;            // distância máxima das ligações (px)
-    var SPEED = 0.22;          // velocidade dos pontos
-    var MOUSE_R = 170;         // raio de interacção do rato
+    
+    var C1 = [45, 212, 191];   
+    var C2 = [79, 70, 229];    
+    
+    var LINK = 150;            
+    var SPEED = 0.22;          
+    var MOUSE_R = 170;         
 
     var W = 0, H = 0, dpr = 1, pts = [], raf = 0, visible = true;
     var mouse = { x: -9999, y: -9999 };
@@ -1119,7 +1095,7 @@
             }
         }
 
-        // ligações entre pontos
+        
         ctx.lineWidth = .8;
         for (i = 0; i < pts.length; i++) {
             p = pts[i];
@@ -1133,7 +1109,7 @@
                     ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
                 }
             }
-            // ligações ao rato
+    
             dx = p.x - mouse.x; dy = p.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
             if (d < MOUSE_R) {
                 ctx.strokeStyle = "rgba(255,255,255," + ((1 - d / MOUSE_R) * .55) + ")";
@@ -1141,7 +1117,6 @@
             }
         }
 
-        // pontos
         for (i = 0; i < pts.length; i++) {
             p = pts[i];
             c = mix(p.x / W);
@@ -1173,7 +1148,7 @@
     });
     hero.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
 
-    // só anima quando o hero está visível e o separador activo
+   
     if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (en) {
             visible = en[0].isIntersecting;
