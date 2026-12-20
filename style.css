@@ -96,8 +96,8 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 3
 
 .logo img {
     display: block;
-    width: 100%;
-    height: 100%;
+    width: 150px;
+    height: 150px;
     object-fit: contain;
     object-position: center;
     background: transparent;
@@ -595,18 +595,8 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 3
     .ab-layer h3 { font-size: 18px; }
 }
 
-
 /* ==========================================================
    06. SERVIÇOS
-   ========================================================== */
-
-
-/* ==========================================================
-   06. SERVIÇOS
-   No style.css, substitui tudo entre
-   "06. SERVIÇOS" e "07. PROJECTOS" por este bloco.
-   (As regras .service-row, .service-index, etc. deixam de ser usadas.)
-   No fim deste ficheiro está um pequeno acrescento para a secção 10.
    ========================================================== */
 
 .services-section {
@@ -629,7 +619,7 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 3
     pointer-events: none; user-select: none;
 }
 
-/* cabeçalho */
+
 .services-heading { max-width: 790px; margin-bottom: 72px; }
 
 .services-kicker {
@@ -648,13 +638,10 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 3
 }
 .services-heading .lead { max-width: 650px; font-size: 17px; line-height: 1.85; }
 
-/* assinatura inferior */
 .services-footnote { display: flex; align-items: center; gap: 14px; margin-top: 44px; }
 .services-footnote-line { flex: none; width: 24px; height: 1px; background: var(--vermelho); }
 .services-footnote p { color: #778295; font-family: var(--mono); font-size: 11px; letter-spacing: .045em; }
 
-
-/* ---------- Layout: selector + palco ---------- */
 
 .sv-layout {
     display: grid;
@@ -662,8 +649,6 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 3
     gap: 60px;
     align-items: start;
 }
-
-/* ---------- Selector (lista de serviços) ---------- */
 
 .sv-tabs { border-top: 1px solid var(--linha); }
 
@@ -683,7 +668,6 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 3
     transition: padding .35s ease, background-color .35s ease;
 }
 
-/* barra vermelha lateral */
 .sv-tab::before {
     content: "";
     position: absolute; left: 0; top: 0; bottom: 0;
